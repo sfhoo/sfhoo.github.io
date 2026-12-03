@@ -3,11 +3,17 @@ const navigation = document.querySelector('#site-nav');
 function closeMenu() {
     navigation.classList.remove('is-open');
     menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.innerHTML = 'Menu <span aria-hidden="true">+</span>';
 }
 menuButton.addEventListener('click', () => {
     const expanded = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!expanded));
-    navigation.classList.toggle('is-open', !expanded);
+    if (expanded) {
+        closeMenu();
+        return;
+    }
+    navigation.classList.add('is-open');
+    menuButton.setAttribute('aria-expanded', 'true');
+    menuButton.innerHTML = 'Close <span aria-hidden="true">×</span>';
 });
 navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => {
@@ -35,7 +41,6 @@ document.querySelectorAll('.email-link[data-k]').forEach(link => {
         if (!event.isTrusted) return;
         event.preventDefault();
         const address = link.dataset.k.split('.').map(n => String.fromCharCode(Number(n) ^ 0x5a)).reverse().join('');
-        if (window.gtag) window.gtag('event', 'email_click', { link_section: 'contact' });
         link.textContent = address;
         link.href = 'mail' + 'to:' + address;
         link.removeAttribute('data-k');

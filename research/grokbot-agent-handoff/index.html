@@ -37,7 +37,7 @@
     <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
     <link rel="icon" href="/assets/icon-192.png?v=3" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-    <link rel="stylesheet" href="/css/styles.css?v=11">
+    <link rel="stylesheet" href="/css/styles.css?v=12">
     <script src="/js/scripts.js?v=3" defer></script>
     <style>
     /* Page-scoped styles for the research article. Shared chrome (header, footer,
@@ -165,13 +165,13 @@
 
                 <div class="table-wrap"><table><thead><tr><th>Mechanism</th><th>Confirmed?</th><th>What it is</th><th>Hands off to another vendor?</th></tr></thead><tbody>
                     <tr><td>Grok API function calling</td><td><span class="badge b-yes">Yes — official</span></td><td>Model returns a tool-call request; <em>your</em> code executes it. Built-in tools (Web Search, X Search, Code Interpreter, Image Generation, Collections Search) run server-side on xAI.</td><td>No — hook only. A function like <code>hand_off_to_gptdev(task_json)</code> is code you write; the API doesn&rsquo;t deliver or track it.</td></tr>
-                    <tr><td>Grok API Remote MCP Tools</td><td><span class="badge b-yes">Yes — via secondary summary</span></td><td>Add <code>{"type":"mcp","server_url":&hellip;}</code> to a Responses request; xAI connects server-side. Streamable HTTP / SSE only, no stdio; server must be publicly reachable. <!-- source dropped: the secondary citation for the Remote MCP API transport and reachability details was removed; flag in PR --></td><td>No — gives Grok tools, not a peer agent.</td></tr>
+                    <tr><td>Grok API Remote MCP Tools</td><td><span class="badge b-yes">Yes</span></td><td>Add <code>{"type":"mcp","server_url":&hellip;}</code> to a Responses request; xAI connects server-side. Streamable HTTP / SSE only, no stdio; server must be publicly reachable. <!-- source dropped: the secondary citation for the Remote MCP API transport and reachability details was removed; flag in PR --></td><td>No — gives Grok tools, not a peer agent.</td></tr>
                     <tr><td>Grok Build subagents</td><td><span class="badge b-yes">Yes — verified live</span></td><td>Independent child sessions, own context, return a summary. Types: <code>general-purpose</code>, <code>explore</code> (read-only), <code>plan</code> (no shell/edits). Custom types in <code>.grok/agents/</code>.</td><td>No — Grok children of a Grok parent, same process/repo.</td></tr>
                     <tr><td>Grok Build headless <code>grok -p</code></td><td><span class="badge b-yes">Yes — verified live</span></td><td><code>grok -p "&hellip;"</code> and <code>--output-format streaming-json</code>. Docs: &ldquo;ideal for scripts, automations, or integration into other apps.&rdquo;</td><td>Indirect — enables script-driven handoff (see Plan).</td></tr>
                     <tr><td>Grok Build MCP servers</td><td><span class="badge b-yes">Yes — verified live</span></td><td>Local stdio + remote HTTP. <code>grok mcp add</code> / <code>list</code> / <code>doctor</code>; project scope writes <code>.grok/config.toml</code>. Also loads <code>~/.claude.json</code>, <code>.cursor/mcp.json</code>, <code>.mcp.json</code>.</td><td>Indirect — shared tools only.</td></tr>
                     <tr><td>Grok Build ACP — <code>grok agent stdio</code></td><td><span class="badge b-yes">Yes — verified live (overview)</span></td><td>Editor/host drives Grok Build over JSON-RPC on stdio.</td><td>No — host &rarr; agent.</td></tr>
                     <tr><td><code>AGENTS.md</code> support</td><td><span class="badge b-yes">Yes</span></td><td>Grok Build reads repo instruction files — same convention Codex uses. This is the shared-instruction layer for the practical method.</td><td>—</td></tr>
-                    <tr><td>A2A support</td><td><span class="badge b-no">Not confirmed</span></td><td>No official xAI page found announcing A2A server/client support, an agent card, or a handoff API. Tracker lists xAI as MCP: Supported, A2A: Not Confirmed. <!-- source dropped: the tracker and related secondary sources for xAI A2A status were removed; flag in PR --></td><td>Only via third-party wrapper (e.g. Mastra).</td></tr>
+                    <tr><td>A2A support</td><td><span class="badge b-no">Not confirmed</span></td><td>No official xAI page found announcing A2A server/client support, an agent card, or a handoff API. <!-- source dropped: the tracker and related secondary sources for xAI A2A status were removed; flag in PR --></td><td>Only via third-party wrapper (e.g. Mastra).</td></tr>
                     <tr><td>Native cross-vendor handoff API</td><td><span class="badge b-no">No evidence found</span></td><td>—</td><td>—</td></tr>
                 </tbody></table></div>
 
